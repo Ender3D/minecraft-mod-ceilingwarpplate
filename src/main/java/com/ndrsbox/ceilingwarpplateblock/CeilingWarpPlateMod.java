@@ -13,6 +13,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
+
 
 
 public class CeilingWarpPlateMod implements ModInitializer {
@@ -42,6 +46,21 @@ public class CeilingWarpPlateMod implements ModInitializer {
 
         // Server-side registration
         ServerLifecycleEvents.SERVER_STARTING.register(server -> registerValidWarpPlateBlock());
+
+        ResourceKey<CreativeModeTab> waystonesTab = ResourceKey.create(
+                Registries.CREATIVE_MODE_TAB,
+                Identifier.fromNamespaceAndPath("waystones", "waystones")
+        );
+
+        CreativeModeTabEvents.modifyOutputEvent(waystonesTab).register(output -> {
+            output.accept(CEILING_WARP_PLATE);
+        });
+
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(output -> {
+            output.accept(CEILING_WARP_PLATE);
+        });
+
+
     }
 
     public static void registerValidWarpPlateBlock() {
