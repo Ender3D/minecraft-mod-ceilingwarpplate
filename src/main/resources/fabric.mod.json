@@ -1,0 +1,39 @@
+{
+	"schemaVersion": 1,
+	"id": "ceilingwarpplateblock",
+	"version": "${version}",
+	"name": "Ceiling Warp Plate",
+	"description": "Add-on mod for WayStones to allow placing the Warp Plate on ceilings",
+	"authors": [
+		"Ndrsbox"
+	],
+	"contact": {
+		"homepage": "https://www.curseforge.com/minecraft/mc-mods/ceiling-warp-plates-waystones",
+		"sources": "https://github.com/Ender3D/minecraft-mod-ceilingwarpplate.git"
+	},
+	"license": "MIT",
+	"icon": "assets/ceilingwarpplateblock/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.ndrsbox.ceilingwarpplateblock.CeilingWarpPlateMod"
+		],
+		"client": [
+			"com.ndrsbox.ceilingwarpplateblock.client.CeilingwarpplateblockClient"
+		]
+	},
+	"mixins": [
+		"ceilingwarpplateblock.mixins.json",
+		{
+			"config": "ceilingwarpplateblock.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*",
+		"waystones": "*"
+	}
+}

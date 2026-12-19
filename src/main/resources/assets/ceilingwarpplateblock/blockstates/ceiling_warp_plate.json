@@ -1,0 +1,32 @@
+{
+  "variants": {
+    "status=attuning": {
+      "model": "waystones:block/warp_plate",
+      "x": 180
+    },
+    "status=empty": {
+      "model": "waystones:block/warp_plate_empty",
+      "x": 180
+    },
+    "status=idle": {
+      "model": "waystones:block/warp_plate",
+      "x": 180
+    },
+    "status=locked": {
+      "model": "waystones:block/warp_plate_locked",
+      "x": 180
+    },
+    "status=redstone_disabled": {
+      "model": "waystones:block/warp_plate",
+      "x": 180
+    },
+    "status=warping": {
+      "model": "waystones:block/warp_plate",
+      "x": 180
+    },
+    "status=warping_invalid": {
+      "model": "waystones:block/warp_plate",
+      "x": 180
+    }
+  }
+}
