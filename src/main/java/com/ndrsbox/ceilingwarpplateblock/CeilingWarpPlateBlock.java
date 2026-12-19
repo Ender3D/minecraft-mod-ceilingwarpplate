@@ -6,6 +6,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
@@ -16,15 +17,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraft.world.item.context.BlockPlaceContext;
 import org.jetbrains.annotations.Nullable;
-
 
 public class CeilingWarpPlateBlock extends WarpPlateBlock {
 
-    // Top 1 pixel of the block space (y = 15 to 16)
     private static final VoxelShape CEILING_SHAPE = Block.box(0.0, 15.0, 0.0, 16.0, 16.0, 16.0);
-    // Trigger box extending slightly below the ceiling plate so jumping/touching entities activate it
     private static final AABB CEILING_TRIGGER_AABB = new AABB(0.0625, 0.85, 0.0625, 0.9375, 1.0, 0.9375);
 
     public CeilingWarpPlateBlock(Properties properties) {
@@ -40,6 +37,16 @@ public class CeilingWarpPlateBlock extends WarpPlateBlock {
     public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         BlockPos abovePos = pos.above();
         return level.getBlockState(abovePos).isFaceSturdy(level, abovePos, Direction.DOWN);
+    }
+
+    @Nullable
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        BlockState state = this.defaultBlockState();
+        if (this.canSurvive(state, context.getLevel(), context.getClickedPos())) {
+            return state;
+        }
+        return null;
     }
 
     @Override
@@ -65,15 +72,4 @@ public class CeilingWarpPlateBlock extends WarpPlateBlock {
             super.entityInside(state, level, pos, entity, applier, isPrecise);
         }
     }
-
-    @Nullable
-    @Override
-    public BlockState getStateForPlacement(BlockPlaceContext context) {
-        BlockState state = this.defaultBlockState();
-        if (this.canSurvive(state, context.getLevel(), context.getClickedPos())) {
-            return state;
-        }
-        return null;
-    }
-
 }

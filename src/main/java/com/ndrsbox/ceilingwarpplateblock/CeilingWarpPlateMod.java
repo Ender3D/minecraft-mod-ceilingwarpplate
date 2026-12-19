@@ -1,53 +1,48 @@
 package com.ndrsbox.ceilingwarpplateblock;
 
 import net.blay09.mods.waystones.block.entity.ModBlockEntities;
-import net.fabricmc.api.ModInitializer;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
-
-public class CeilingWarpPlateMod implements ModInitializer {
+@Mod(CeilingWarpPlateMod.MOD_ID)
+public class CeilingWarpPlateMod {
 
     public static final String MOD_ID = "ceilingwarpplateblock";
-    public static final Identifier PLATE_ID = Identifier.fromNamespaceAndPath(MOD_ID, "ceiling_warp_plate");
 
-    public static final ResourceKey<Block> BLOCK_KEY = ResourceKey.create(Registries.BLOCK, PLATE_ID);
-    public static final ResourceKey<Item> ITEM_KEY = ResourceKey.create(Registries.ITEM, PLATE_ID);
+    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MOD_ID);
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MOD_ID);
 
-    public static final Block CEILING_WARP_PLATE = new CeilingWarpPlateBlock(
-            BlockBehaviour.Properties.of()
-                    .setId(BLOCK_KEY)
-                    .strength(5.0f, 2000.0f)
-                    .sound(SoundType.STONE)
-                    .noOcclusion()
+    public static final DeferredBlock<CeilingWarpPlateBlock> CEILING_WARP_PLATE = BLOCKS.registerBlock(
+            "ceiling_warp_plate",
+            props -> new CeilingWarpPlateBlock(
+                    props.strength(5.0f, 2000.0f)
+                            .sound(SoundType.STONE)
+                            .noOcclusion()
+            )
     );
 
-    @Override
-    public void onInitialize() {
-        Registry.register(BuiltInRegistries.BLOCK, BLOCK_KEY, CEILING_WARP_PLATE);
-        Registry.register(
-                BuiltInRegistries.ITEM,
-                ITEM_KEY,
-                new BlockItem(CEILING_WARP_PLATE, new Item.Properties().setId(ITEM_KEY).useBlockDescriptionPrefix())
-        );
+    public static final DeferredItem<BlockItem> CEILING_WARP_PLATE_ITEM = ITEMS.registerSimpleBlockItem(
+            "ceiling_warp_plate",
+            CEILING_WARP_PLATE
+    );
 
-        // Server-side registration
-        ServerLifecycleEvents.SERVER_STARTING.register(server -> registerValidWarpPlateBlock());
+    public CeilingWarpPlateMod(IEventBus modEventBus) {
+        BLOCKS.register(modEventBus);
+        ITEMS.register(modEventBus);
+
+        modEventBus.addListener(this::onAddBlockEntityBlocks);
     }
 
-    public static void registerValidWarpPlateBlock() {
+    private void onAddBlockEntityBlocks(BlockEntityTypeAddBlocksEvent event) {
         if (ModBlockEntities.warpPlate != null) {
-            ModBlockEntities.warpPlate.value().addValidBlock(CEILING_WARP_PLATE);
+            event.modify(ModBlockEntities.warpPlate.value(), CEILING_WARP_PLATE.get());
         }
     }
-
 }

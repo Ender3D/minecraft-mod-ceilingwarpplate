@@ -23,7 +23,7 @@ public abstract class WarpPlateArrivalMixin {
             CallbackInfoReturnable<Optional<TeleportDestination>> cir
     ) {
         BlockPos pos = waystone.getPos();
-        if (level.getBlockState(pos).is(CeilingWarpPlateMod.CEILING_WARP_PLATE)) {
+        if (level.getBlockState(pos).is(CeilingWarpPlateMod.CEILING_WARP_PLATE.get())) {
             cir.getReturnValue().ifPresent(dest -> {
                 Vec3 adjustedPos = new Vec3(pos.getX() + 0.5, pos.getY() - 1.0, pos.getZ() + 0.5);
                 cir.setReturnValue(Optional.of(new TeleportDestination(level, adjustedPos, dest.direction())));
