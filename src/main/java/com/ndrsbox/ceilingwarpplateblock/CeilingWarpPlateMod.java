@@ -10,6 +10,13 @@ import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+
 
 @Mod(CeilingWarpPlateMod.MOD_ID)
 public class CeilingWarpPlateMod {
@@ -38,6 +45,8 @@ public class CeilingWarpPlateMod {
         ITEMS.register(modEventBus);
 
         modEventBus.addListener(this::onAddBlockEntityBlocks);
+        modEventBus.addListener(this::onBuildCreativeTabs);
+
     }
 
     private void onAddBlockEntityBlocks(BlockEntityTypeAddBlocksEvent event) {
@@ -45,4 +54,16 @@ public class CeilingWarpPlateMod {
             event.modify(ModBlockEntities.warpPlate.value(), CEILING_WARP_PLATE.get());
         }
     }
+
+    private void onBuildCreativeTabs(BuildCreativeModeTabContentsEvent event) {
+        ResourceKey<CreativeModeTab> waystonesTab = ResourceKey.create(
+                Registries.CREATIVE_MODE_TAB,
+                Identifier.fromNamespaceAndPath("waystones", "waystones")
+        );
+
+        if (event.getTabKey().equals(waystonesTab) || event.getTabKey().equals(CreativeModeTabs.FUNCTIONAL_BLOCKS)) {
+            event.accept(CEILING_WARP_PLATE_ITEM.get());
+        }
+    }
+
 }
