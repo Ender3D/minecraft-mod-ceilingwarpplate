@@ -1,7 +1,5 @@
 package com.ndrsbox.ceilingwarpplateblock;
 
-import java.util.List;
-import net.minecraft.client.color.block.BlockTintSources;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -14,12 +12,21 @@ public class CeilingWarpPlateClient {
 
     public CeilingWarpPlateClient(IEventBus modEventBus) {
         modEventBus.addListener(this::onRegisterBlockColors);
+        modEventBus.addListener(this::onRegisterItemColors);
     }
 
-    private void onRegisterBlockColors(RegisterColorHandlersEvent.BlockTintSources event) {
+    private void onRegisterBlockColors(RegisterColorHandlersEvent.Block event) {
         event.register(
-                List.of(BlockTintSources.constant(DEFAULT_RUNE_COLOR)),
+                (state, level, pos, tintIndex) -> DEFAULT_RUNE_COLOR,
                 CeilingWarpPlateMod.CEILING_WARP_PLATE.get()
         );
     }
+
+    private void onRegisterItemColors(RegisterColorHandlersEvent.Item event) {
+        event.register(
+                (stack, tintIndex) -> DEFAULT_RUNE_COLOR,
+                CeilingWarpPlateMod.CEILING_WARP_PLATE_ITEM.get()
+        );
+    }
+
 }
