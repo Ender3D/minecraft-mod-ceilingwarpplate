@@ -1,6 +1,8 @@
-# Ceiling Warp Plate
+# Ceiling Warp Plate (NeoForge)
 
-A lightweight Fabric addon mod for [Waystones](https://modrinth.com/mod/waystones) that introduces a **Ceiling Warp Plate**—allowing you to mount Warp Plates upside down on ceilings for hidden entrances, vertical bases, and infinite drop loops.
+> **Disclaimer:** This is an independent, unofficial addon mod and is **not** affiliated with, endorsed by, or maintained by **BlayTheNinth** or the official **Waystones** mod. Please report any issues with Ceiling Warp Plates to this project's issue tracker rather than the Waystones author.
+
+A lightweight NeoForge addon mod for [Waystones](https://modrinth.com) that introduces a **Ceiling Warp Plate**—allowing you to mount Warp Plates upside down on ceilings for hidden entrances, vertical bases, and infinite drop loops.
 
 ## Features
 - **Ceiling Placement:** Attaches cleanly to the underside of any solid block (`Direction.UP` support).
@@ -9,21 +11,20 @@ A lightweight Fabric addon mod for [Waystones](https://modrinth.com/mod/waystone
 - **Full Waystones Integration:** Uses Waystones' Attuned Shards, cooldowns, permissions, and warp rules out of the box.
 
 ## Crafting
-Place a standard **Warp Plate** anywhere in a crafting grid (shapeless) to convert it into a **Ceiling Warp Plate**:
+Convert between a standard **Warp Plate** and a **Ceiling Warp Plate** using any crafting grid (shapeless):
 
-- **Input:** `1x Warp Plate` (`waystones:warp_plate`)
-- **Output:** `1x Ceiling Warp Plate` (`ceilingwarpplateblock:ceiling_warp_plate`)
+- **Ceiling Warp Plate:** `1x Warp Plate` (`waystones:warp_plate`) → `1x Ceiling Warp Plate` (`ceilingwarpplateblock:ceiling_warp_plate`)
+- **Standard Warp Plate:** `1x Ceiling Warp Plate` → `1x Warp Plate`
 
 ## Requirements
-- **Minecraft:** 26.3
-- **Mod Loader:** Fabric Loader (`>=0.19.5`)
+- **Minecraft:** 26.3 / 1.21.1 *(check branch/release tag for your version)*
+- **Mod Loader:** NeoForge
 - **Dependencies:**
-  - [Fabric API](https://modrinth.com/mod/fabric-api)
-  - [Waystones](https://modrinth.com/mod/waystones) (along with Balm & Shogi)
+  - [Waystones](https://modrinth.com) (along with Balm & Shogi)
 
 ## Installation
-1. Install **Fabric Loader** for Minecraft **26.3**.
-2. Download **Fabric API**, **Waystones** (plus its required libraries), and **Ceiling Warp Plate**.
+1. Install **NeoForge** for your matching Minecraft version.
+2. Download **Waystones** (plus its required libraries) and **Ceiling Warp Plate** for NeoForge.
 3. Drop all `.jar` files into your `.minecraft/mods` folder.
 
 ## Building from Source
