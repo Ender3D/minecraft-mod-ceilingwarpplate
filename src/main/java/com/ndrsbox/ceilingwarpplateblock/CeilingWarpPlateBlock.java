@@ -18,6 +18,17 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import org.jetbrains.annotations.Nullable;
+import com.ndrsbox.ceilingwarpplateblock.data.CeilingPlateSavedData;
+import com.ndrsbox.ceilingwarpplateblock.data.PlateConfig;
+import com.ndrsbox.ceilingwarpplateblock.network.PlatePayloads;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
 
 
 public class CeilingWarpPlateBlock extends WarpPlateBlock {
@@ -75,5 +86,41 @@ public class CeilingWarpPlateBlock extends WarpPlateBlock {
         }
         return null;
     }
+
+
+    @Override
+    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+        if (!level.isClientSide() && level instanceof ServerLevel serverLevel) {
+            CeilingPlateSavedData.get(serverLevel).removeConfig(pos);
+        }
+        return super.playerWillDestroy(level, pos, state, player);
+    }
+
+    @Override
+    protected InteractionResult useItemOn(
+            ItemStack stack,
+            BlockState state,
+            Level level,
+            BlockPos pos,
+            Player player,
+            InteractionHand hand,
+            BlockHitResult hitResult
+    ) {
+        if (player.isShiftKeyDown() && stack.isEmpty() && hand == InteractionHand.MAIN_HAND) {
+            // If a shard is currently inside (status != EMPTY), let Waystones pop it out first
+            if (state.getValue(STATUS) != WarpPlateStatus.EMPTY) {
+                return InteractionResult.TRY_WITH_EMPTY_HAND;
+            }
+            if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer && level instanceof ServerLevel serverLevel) {
+                PlateConfig config = CeilingPlateSavedData.get(serverLevel).getConfig(pos);
+                ServerPlayNetworking.send(serverPlayer, new PlatePayloads.OpenPlateScreenPayload(pos, config));
+            }
+            return InteractionResult.SUCCESS;
+        }
+        return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
+    }
+
+
+
 
 }

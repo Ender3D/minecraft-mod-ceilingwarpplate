@@ -1,3 +1,7 @@
 {
-  "block.ceilingwarpplateblock.ceiling_warp_plate": "Ceiling Warp Plate"
+  "replace": false,
+  "values": [
+    "ceilingwarpplateblock:ceiling_warp_plate",
+    "ceilingwarpplateblock:wall_warp_plate"
+  ]
 }
