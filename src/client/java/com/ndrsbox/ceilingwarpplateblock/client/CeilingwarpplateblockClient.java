@@ -1,25 +1,26 @@
 package com.ndrsbox.ceilingwarpplateblock.client;
 
 import com.ndrsbox.ceilingwarpplateblock.CeilingWarpPlateMod;
-import java.util.List;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
-import net.minecraft.client.color.block.BlockTintSources;
+import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
 
 public class CeilingwarpplateblockClient implements ClientModInitializer {
 
-	private static final int DEFAULT_RUNE_COLOR = -3909955; // Same purple constant from Waystones' item JSON
+	private static final int DEFAULT_RUNE_COLOR = -3909955;
 
 	@Override
 	public void onInitializeClient() {
-		ClientLifecycleEvents.CLIENT_STARTED.register(client -> {
-			CeilingWarpPlateMod.registerValidWarpPlateBlock();
+		ClientLifecycleEvents.CLIENT_STARTED.register(client -> CeilingWarpPlateMod.registerValidWarpPlateBlock());
 
-			// Tint layer 0 (the center rune/dust layer) with Waystones' purple constant
-			client.getBlockColors().register(
-					List.of(BlockTintSources.constant(DEFAULT_RUNE_COLOR)),
-					CeilingWarpPlateMod.CEILING_WARP_PLATE
-			);
-		});
+		ColorProviderRegistry.BLOCK.register(
+				(state, level, pos, tintIndex) -> DEFAULT_RUNE_COLOR,
+				CeilingWarpPlateMod.CEILING_WARP_PLATE
+		);
+
+		ColorProviderRegistry.ITEM.register(
+				(stack, tintIndex) -> DEFAULT_RUNE_COLOR,
+				CeilingWarpPlateMod.CEILING_WARP_PLATE_ITEM
+		);
 	}
 }

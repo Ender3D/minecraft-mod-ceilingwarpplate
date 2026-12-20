@@ -1,8 +1,9 @@
 {
 	"required": true,
 	"package": "com.ndrsbox.ceilingwarpplateblock.mixin",
-	"compatibilityLevel": "JAVA_25",
+	"compatibilityLevel": "JAVA_21",
 	"mixins": [
+		"BlockEntityTypeAccessor",
 		"WarpPlateArrivalMixin"
 	],
 	"injectors": {
