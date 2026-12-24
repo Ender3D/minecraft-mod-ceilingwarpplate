@@ -18,14 +18,16 @@ public class CeilingWarpPlateClient {
     private void onRegisterBlockColors(RegisterColorHandlersEvent.Block event) {
         event.register(
                 (state, level, pos, tintIndex) -> DEFAULT_RUNE_COLOR,
-                CeilingWarpPlateMod.CEILING_WARP_PLATE.get()
+                CeilingWarpPlateMod.CEILING_WARP_PLATE.get(),
+                CeilingWarpPlateMod.WALL_WARP_PLATE.get()
         );
     }
 
     private void onRegisterItemColors(RegisterColorHandlersEvent.Item event) {
         event.register(
                 (stack, tintIndex) -> DEFAULT_RUNE_COLOR,
-                CeilingWarpPlateMod.CEILING_WARP_PLATE_ITEM.get()
+                CeilingWarpPlateMod.CEILING_WARP_PLATE_ITEM.get(),
+                CeilingWarpPlateMod.WALL_WARP_PLATE_ITEM.get()
         );
     }
 
