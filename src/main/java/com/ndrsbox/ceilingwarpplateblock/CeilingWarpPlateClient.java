@@ -19,7 +19,8 @@ public class CeilingWarpPlateClient {
     private void onRegisterBlockColors(RegisterColorHandlersEvent.BlockTintSources event) {
         event.register(
                 List.of(BlockTintSources.constant(DEFAULT_RUNE_COLOR)),
-                CeilingWarpPlateMod.CEILING_WARP_PLATE.get()
+                CeilingWarpPlateMod.CEILING_WARP_PLATE.get(),
+                CeilingWarpPlateMod.WALL_WARP_PLATE.get()
         );
     }
 }
