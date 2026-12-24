@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "ceilingwarpplateblock:ceiling_warp_plate"
+    "ceilingwarpplateblock:ceiling_warp_plate",
+    "ceilingwarpplateblock:wall_warp_plate"
   ]
 }

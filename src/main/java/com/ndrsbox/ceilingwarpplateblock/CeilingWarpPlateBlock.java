@@ -1,9 +1,12 @@
 package com.ndrsbox.ceilingwarpplateblock;
 
+import com.ndrsbox.ceilingwarpplateblock.data.CeilingPlateSavedData;
 import net.blay09.mods.waystones.block.WarpPlateBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -68,4 +71,13 @@ public class CeilingWarpPlateBlock extends WarpPlateBlock {
             super.entityInside(state, level, pos, entity);
         }
     }
+
+    @Override
+    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+        if (!level.isClientSide() && level instanceof ServerLevel serverLevel) {
+            CeilingPlateSavedData.get(serverLevel).removeConfig(pos);
+        }
+        return super.playerWillDestroy(level, pos, state, player);
+    }
+
 }
