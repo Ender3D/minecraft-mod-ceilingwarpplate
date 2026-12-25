@@ -1,0 +1,38 @@
+{
+  "variants": {
+    "facing=north,status=empty": { "model": "waystones:block/warp_plate_empty", "x": 90, "y": 0 },
+    "facing=east,status=empty":  { "model": "waystones:block/warp_plate_empty", "x": 90, "y": 90 },
+    "facing=south,status=empty": { "model": "waystones:block/warp_plate_empty", "x": 90, "y": 180 },
+    "facing=west,status=empty":  { "model": "waystones:block/warp_plate_empty", "x": 90, "y": 270 },
+
+    "facing=north,status=locked": { "model": "waystones:block/warp_plate_locked", "x": 90, "y": 0 },
+    "facing=east,status=locked":  { "model": "waystones:block/warp_plate_locked", "x": 90, "y": 90 },
+    "facing=south,status=locked": { "model": "waystones:block/warp_plate_locked", "x": 90, "y": 180 },
+    "facing=west,status=locked":  { "model": "waystones:block/warp_plate_locked", "x": 90, "y": 270 },
+
+    "facing=north,status=idle": { "model": "waystones:block/warp_plate", "x": 90, "y": 0 },
+    "facing=east,status=idle":  { "model": "waystones:block/warp_plate", "x": 90, "y": 90 },
+    "facing=south,status=idle": { "model": "waystones:block/warp_plate", "x": 90, "y": 180 },
+    "facing=west,status=idle":  { "model": "waystones:block/warp_plate", "x": 90, "y": 270 },
+
+    "facing=north,status=attuning": { "model": "waystones:block/warp_plate", "x": 90, "y": 0 },
+    "facing=east,status=attuning":  { "model": "waystones:block/warp_plate", "x": 90, "y": 90 },
+    "facing=south,status=attuning": { "model": "waystones:block/warp_plate", "x": 90, "y": 180 },
+    "facing=west,status=attuning":  { "model": "waystones:block/warp_plate", "x": 90, "y": 270 },
+
+    "facing=north,status=redstone_disabled": { "model": "waystones:block/warp_plate", "x": 90, "y": 0 },
+    "facing=east,status=redstone_disabled":  { "model": "waystones:block/warp_plate", "x": 90, "y": 90 },
+    "facing=south,status=redstone_disabled": { "model": "waystones:block/warp_plate", "x": 90, "y": 180 },
+    "facing=west,status=redstone_disabled":  { "model": "waystones:block/warp_plate", "x": 90, "y": 270 },
+
+    "facing=north,status=warping": { "model": "waystones:block/warp_plate", "x": 90, "y": 0 },
+    "facing=east,status=warping":  { "model": "waystones:block/warp_plate", "x": 90, "y": 90 },
+    "facing=south,status=warping": { "model": "waystones:block/warp_plate", "x": 90, "y": 180 },
+    "facing=west,status=warping":  { "model": "waystones:block/warp_plate", "x": 90, "y": 270 },
+
+    "facing=north,status=warping_invalid": { "model": "waystones:block/warp_plate", "x": 90, "y": 0 },
+    "facing=east,status=warping_invalid":  { "model": "waystones:block/warp_plate", "x": 90, "y": 90 },
+    "facing=south,status=warping_invalid": { "model": "waystones:block/warp_plate", "x": 90, "y": 180 },
+    "facing=west,status=warping_invalid":  { "model": "waystones:block/warp_plate", "x": 90, "y": 270 }
+  }
+}
