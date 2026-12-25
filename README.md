@@ -1,20 +1,24 @@
 # Ceiling Warp Plate
 
-> **Disclaimer:** This is an independent, unofficial addon mod and is **not** affiliated with, endorsed by, or maintained by **BlayTheNinth** or the official **Waystones** mod. Please report any issues with Ceiling Warp Plates to this project's issue tracker rather than the Waystones author.
+> **Disclaimer:** This is an independent, unofficial addon mod and is **not** affiliated with, endorsed by, or maintained by **BlayTheNinth** or the official **Waystones** mod. Please report any issues with Ceiling or Wall Warp Plates to this project's issue tracker rather than the Waystones author.
 
-A lightweight **Fabric** and **NeoForge** addon mod for [Waystones](https://modrinth.com) (supporting **Minecraft 1.21.1** and **26.3**) that introduces a **Ceiling Warp Plate**—allowing you to mount Warp Plates upside down on ceilings for hidden entrances, vertical bases, and infinite drop loops.
+A lightweight **Fabric** and **NeoForge** addon mod for [Waystones](https://modrinth.com) (supporting **Minecraft 1.21.1** and **26.3**) that lets you mount Warp Plates upside down on **ceilings** or flush against **walls**, complete with an in-game GUI for custom arrival offsets, facing directions, and momentum preservation.
 
 ## Features
-- **Ceiling Placement:** Attaches cleanly to the underside of any solid block (`Direction.UP` support).
-- **Upside-Down Model & Hitbox:** Flips the Warp Plate model 180° and aligns its hitbox and trigger zone flush with the ceiling.
-- **Safe Arrival Offset:** Automatically shifts teleport arrival coordinates downward so players and entities don't suffocate in the ceiling block above.
+- **Ceiling Placement:** Attaches cleanly to the underside of any solid block with a 180°-flipped model, flush hitbox, and safe downward arrival offset.
+- **Wall Placement:** Mounts flush on all 4 horizontal wall faces (`North`, `South`, `East`, `West`) with a slightly extended trigger zone designed to work alongside bubble elevators without disturbing water columns.
+- **Custom Arrival Settings GUI:** **Sneak + Right-Click** any Ceiling or Wall Warp Plate with an empty hand to customize:
+  - **X / Y / Z Arrival Offset** (`-8` to `+8` blocks)
+  - **Arrival Facing Direction** (`North`, `South`, `East`, `West`)
+  - **Preserve Momentum** (`ON` / `OFF`) for infinite drop loops and launch setups
 - **Full Waystones Integration:** Uses Waystones' Attuned Shards, cooldowns, permissions, and warp rules out of the box.
 
 ## Crafting
-Convert between a standard **Warp Plate** and a **Ceiling Warp Plate** using any crafting grid (shapeless):
+Cycle between all three Warp Plate orientations in any crafting grid (shapeless):
 
 - **Ceiling Warp Plate:** `1x Warp Plate` (`waystones:warp_plate`) → `1x Ceiling Warp Plate` (`ceilingwarpplateblock:ceiling_warp_plate`)
-- **Standard Warp Plate:** `1x Ceiling Warp Plate` → `1x Warp Plate`
+- **Wall Warp Plate:** `1x Ceiling Warp Plate` → `1x Wall Warp Plate` (`ceilingwarpplateblock:wall_warp_plate`)
+- **Standard Warp Plate:** `1x Wall Warp Plate` → `1x Warp Plate`
 
 ## Supported Versions & Branches
 Source code is organized by Minecraft version and mod loader across the following branches:
